@@ -1,0 +1,8 @@
+.git
+__pycache__
+*.pyc
+.env
+data/postgres
+data/pdfs
+*.tar.gz
+*.sql
