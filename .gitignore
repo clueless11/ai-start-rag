@@ -1,0 +1,7 @@
+﻿.env
+data/
+*.pdf
+*.sqlite
+__pycache__/
+.venv/
+rclone.conf

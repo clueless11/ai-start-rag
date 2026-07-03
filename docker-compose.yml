@@ -1,0 +1,32 @@
+﻿services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ai_rag_db
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: research
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+
+  rag:
+    build: .
+    container_name: ai_rag_worker
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://rag:rag@db:5432/research
+      HF_HOME: /workspace/data/models/huggingface
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: sleep infinity
