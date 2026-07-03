@@ -34,10 +34,12 @@ RUN python3 -m pip install --upgrade pip \
     python-dotenv \
     openreview-py
 
-WORKDIR /workspace
+WORKDIR /app/ai-start-rag
+COPY . /app/ai-start-rag
 
 COPY scripts/runpod_entrypoint.sh /usr/local/bin/runpod_entrypoint.sh
-RUN chmod +x /usr/local/bin/runpod_entrypoint.sh
+RUN dos2unix scripts/*.sh /usr/local/bin/runpod_entrypoint.sh \
+    && chmod +x scripts/*.sh /usr/local/bin/runpod_entrypoint.sh
 
 ENTRYPOINT ["/usr/local/bin/runpod_entrypoint.sh"]
-CMD ["bash"]
+CMD ["sleep", "infinity"]
